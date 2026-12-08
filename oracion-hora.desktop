@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Oración de la Hora
+Comment=La oración de la hora actual: San Juan Crisóstomo y San Basilio el Grande
+Exec=@HOME@/.local/bin/oracion-hora
+Icon=@HOME@/.local/share/oracion-hora/images/cruz-64-white.png
+Terminal=false
+Categories=Utility;
+StartupWMClass=oracion-hora.py

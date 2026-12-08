@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" width="80" height="120">
+  <!-- Orthodox three-bar cross: vertical beam, short titulus, longest middle bar,
+       footrest slanted up to the RIGHT (rotate -18 about its center) -->
+  <g fill="#FFFFFF">
+    <rect x="36" y="4" width="8" height="112"/>
+    <rect x="22" y="18" width="36" height="8"/>
+    <rect x="8" y="46" width="64" height="10"/>
+    <rect x="14" y="84" width="52" height="8" transform="rotate(-18 40 88)"/>
+  </g>
+</svg>
