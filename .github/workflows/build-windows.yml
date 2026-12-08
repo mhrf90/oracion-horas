@@ -1,0 +1,40 @@
+# Oración de la Hora — build the Windows .exe on GitHub Actions.
+#
+# SETUP: copy this file to .github/workflows/build-windows.yml in the repo.
+# The repo root must be the oracion-hora-app/ folder (so that
+# windows/requirements-windows.txt and windows/build.bat exist there).
+# Then every push to main — or Actions > Run workflow — builds the .exe
+# and uploads it as an artifact (Actions > the run > Artifacts).
+# No repo is created by this file; it only describes the build.
+
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r windows/requirements-windows.txt
+
+      - name: Build OracionHora.exe
+        working-directory: windows
+        run: .\build.bat
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: OracionHora-windows
+          path: windows/dist/OracionHora.exe
